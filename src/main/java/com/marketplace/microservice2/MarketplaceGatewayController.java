@@ -42,7 +42,9 @@ public class MarketplaceGatewayController {
     @RequestMapping(path = {
             "/api/{resource:sellers|products|customers|orders}",
             "/api/{resource:sellers|products|customers|orders}/{id}",
-            "/api/orders/{id}/{action:status|cancel}"
+            "/api/orders/{id}/{action:status|cancel}",
+            "/api/products/seller/{sellerId}",
+            "/api/orders/customer/{customerId}"
     }, method = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE})
     public Mono<ResponseEntity<byte[]>> forward(ServerHttpRequest request,
             @RequestBody(required = false) byte[] body) {
